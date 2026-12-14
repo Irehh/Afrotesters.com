@@ -1,0 +1,6 @@
+{
+  "name": "Afrotesters – Coordinated Mobile App Testing",
+  "description": "Coordinated mobile app testing, Google Play 14-day closed testing, real tester participation, and structured developer feedback.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

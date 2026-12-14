@@ -1,0 +1,15 @@
+{
+  "app": {
+    "[project]/app/about/page": [],
+    "[project]/app/become-a-tester/page": [],
+    "[project]/app/contact/page": [],
+    "[project]/app/custom-app-testing/page": [],
+    "[project]/app/google-play-closed-testing/page": [],
+    "[project]/app/how-it-works/page": [],
+    "[project]/app/page": [],
+    "[project]/app/resources/google-play-closed-testing-guide/page": []
+  },
+  "appUsingSizeAdjust": true,
+  "pages": {},
+  "pagesUsingSizeAdjust": false
+}
