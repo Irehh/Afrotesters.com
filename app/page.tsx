@@ -1,53 +1,28 @@
-import type { Metadata } from 'next';
-import { BenefitsAndAboutSection } from '@/components/sections/BenefitsAndAboutSection';
-import { FaqSection } from '@/components/sections/FaqSection';
-import { HeroSection } from '@/components/sections/HeroSection';
-import { HowItWorksSection } from '@/components/sections/HowItWorksSection';
-import { PackagesSection } from '@/components/sections/PackagesSection';
-import { TesterRecruitmentSection } from '@/components/sections/TesterRecruitmentSection';
-import { TestingEvidenceSection } from '@/components/sections/TestingEvidenceSection';
-import { JsonLd } from '@/components/ui/JsonLd';
-import { buildServiceJsonLd, createPageMetadata } from '@/lib/seo';
+import type { Metadata } from "next"
+import { HomePageSections } from "@/components/home-sections"
+import { paths, siteConfig } from "@/lib/site-config"
 
-export const metadata: Metadata = createPageMetadata({
-  title: 'Afrotesters – Coordinated Mobile App Testing & Real Testers',
-  description:
-    'Coordinated mobile app testing, Google Play 14-day closed testing with 12 real testers, custom app testing, and structured usability feedback.',
-  path: '/',
-  ogImage: '/images/african-developer-testing-app.jpg',
-  keywords: [
-    'app testing services',
-    'Google Play closed testing',
-    'Google Play 14-day testing',
-    'Google Play 12 testers',
-    'Android app testing',
-    'app testing in Nigeria',
-    'find testers for Android apps',
-    'custom app testing',
+export const metadata: Metadata = {
+  title: "Afrotesters | Coordinated App Testing, Real Tester Feedback",
+  description: siteConfig.description,
+  alternates: siteConfig.siteUrl ? { canonical: siteConfig.siteUrl } : undefined,
+  openGraph: { title: "Afrotesters | Coordinated App Testing", description: siteConfig.description, url: siteConfig.siteUrl || undefined, siteName: siteConfig.name, type: "website" },
+  twitter: { card: "summary_large_image", title: "Afrotesters | Coordinated App Testing", description: siteConfig.description },
+}
+
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Organization", "@id": `${siteConfig.siteUrl || ""}/#organization`, name: siteConfig.name, url: siteConfig.siteUrl || undefined, description: siteConfig.description, email: siteConfig.businessEmail || undefined, logo: siteConfig.siteUrl ? `${siteConfig.siteUrl}/icon.svg` : undefined },
+    { "@type": "WebSite", "@id": `${siteConfig.siteUrl || ""}/#website`, name: siteConfig.name, url: siteConfig.siteUrl || undefined, publisher: { "@id": `${siteConfig.siteUrl || ""}/#organization` } },
+    { "@type": "Service", name: "Google Play closed testing coordination", provider: { "@id": `${siteConfig.siteUrl || ""}/#organization` }, description: "Coordination for eligible Google Play closed testing engagements, including tester communication, participation updates and feedback collection." },
+    { "@type": "Service", name: "Custom app testing", provider: { "@id": `${siteConfig.siteUrl || ""}/#organization` }, description: "Custom mobile application testing coordination shaped around a developer’s testing goals." },
   ],
-});
+}
 
-export default function HomePage() {
-  return (
-    <>
-      <JsonLd
-        data={buildServiceJsonLd({
-          name: 'Coordinated Mobile Application Testing',
-          description:
-            'Google Play 14-day closed testing coordination with 12 testers and custom mobile app testing with real tester participation and structured feedback.',
-          path: '/',
-          serviceType: 'Mobile Application Testing Service',
-          audience: 'Android and Mobile App Developers',
-        })}
-      />
-
-      <HeroSection />
-      <PackagesSection />
-      <HowItWorksSection />
-      <TestingEvidenceSection />
-      <BenefitsAndAboutSection />
-      <TesterRecruitmentSection />
-      <FaqSection />
-    </>
-  );
+export default function Home() {
+  return <main id="main-content">
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd).replace(/</g, "\\u003c") }} />
+    <HomePageSections />
+  </main>
 }

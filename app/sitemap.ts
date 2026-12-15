@@ -1,38 +1,17 @@
-import type { MetadataRoute } from 'next';
-import { siteConfig } from '@/lib/siteConfig';
+import type { MetadataRoute } from "next"
+import { contentPages } from "@/lib/page-content"
+import { cms } from "@/lib/cms"
 
-export const dynamic = 'force-static';
+export const dynamic = "force-static"
+import { siteConfig } from "@/lib/site-config"
 
-const PUBLIC_ROUTES: Array<{
-  path: string;
-  changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'];
-  priority: number;
-}> = [
-  { path: '', changeFrequency: 'weekly', priority: 1.0 },
-  {
-    path: '/google-play-closed-testing',
-    changeFrequency: 'weekly',
-    priority: 0.9,
-  },
-  { path: '/custom-app-testing', changeFrequency: 'weekly', priority: 0.9 },
-  { path: '/how-it-works', changeFrequency: 'monthly', priority: 0.8 },
-  { path: '/become-a-tester', changeFrequency: 'weekly', priority: 0.8 },
-  {
-    path: '/resources/google-play-closed-testing-guide',
-    changeFrequency: 'monthly',
-    priority: 0.8,
-  },
-  { path: '/about', changeFrequency: 'monthly', priority: 0.7 },
-  { path: '/contact', changeFrequency: 'monthly', priority: 0.7 },
-];
-
-export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
-
-  return PUBLIC_ROUTES.map((route) => ({
-    url: `${siteConfig.siteUrl}${route.path}`,
-    lastModified,
-    changeFrequency: route.changeFrequency,
-    priority: route.priority,
-  }));
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  if (!siteConfig.siteUrl) return []
+  const now = new Date()
+  const resources = (await cms.getEntries("resources")).filter((entry) => entry.data.status === "published")
+  return [
+    { url: `${siteConfig.siteUrl}/`, lastModified: now, changeFrequency: "monthly", priority: 1 },
+    ...Object.keys(contentPages).map((slug) => ({ url: `${siteConfig.siteUrl}/${slug}/`, lastModified: now, changeFrequency: "monthly" as const, priority: slug === "resources" ? 0.6 : 0.8 })),
+    ...resources.map((entry) => ({ url: `${siteConfig.siteUrl}/resources/${entry.slug}/`, lastModified: entry.data.date ? new Date(`${entry.data.date}T12:00:00`) : now, changeFrequency: "yearly" as const, priority: 0.5 })),
+  ]
 }

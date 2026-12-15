@@ -1,61 +1,34 @@
-# Afrotesters
+# Afrotesters website
 
-**Coordinated App Testing. Real Tester Participation. Meaningful Feedback.**
+Static-first marketing website for Afrotesters, an independent mobile app testing coordination service. Built with Next.js App Router, TypeScript and Tailwind CSS. The production build exports a static site to `out/` for cPanel shared hosting.
 
-Afrotesters is a static-first, SEO-optimized, AI-discoverable Next.js App Router marketing website for an independent mobile application testing service.
+## Local development
 
-## Stack
+1. Install Node.js 20.9 or newer and npm.
+2. Copy `.env.example` to `.env.local` and fill in the public site/contact values.
+3. Install dependencies with `npm ci`.
+4. Start the development server with `npm run dev`.
 
-- **Framework**: Next.js (App Router, Server Components by default)
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS v4
-- **Fonts**: Local bundled `@fontsource/plus-jakarta-sans`, `@fontsource/dm-sans`, `@fontsource/jetbrains-mono`
+## Production build
 
-## Environment Configuration
+Set the production environment values before building. Run `npm run build`. The static site is generated in `out/`, and the build script copies the Apache rules into `out/.htaccess` for cPanel. Upload the **contents** of `out/` to the domain's document root, usually `public_html/`. See [CPANEL_DEPLOYMENT.md](./CPANEL_DEPLOYMENT.md) for the full upload and domain checklist.
 
-Copy `.env.example` to `.env.local` (or configure in Vercel / hosting environment variables):
+## Environment configuration
 
-```env
-NEXT_PUBLIC_SITE_URL=https://your-domain.com
-NEXT_PUBLIC_WHATSAPP_BUSINESS_NUMBER=2348012345678
-NEXT_PUBLIC_WHATSAPP_TESTERS_GROUP_URL=https://chat.whatsapp.com/your-invite-code
-NEXT_PUBLIC_BUSINESS_EMAIL=hello@your-domain.com
-NEXT_PUBLIC_TESTER_RECRUITMENT_EMAIL=testers@your-domain.com
-NEXT_PUBLIC_CLOSED_TESTING_BLUEPRINT_URL=/resources/closed-testing-questions-blueprint.pdf
-AI_TRAINING_CRAWL_POLICY=disallow
-```
+See `.env.example`. `NEXT_PUBLIC_*` values are public, included in the built website and should never contain passwords, access tokens or private credentials. Contact links degrade gracefully when a value is left blank. Set `NEXT_PUBLIC_SITE_URL` to the final HTTPS domain before the production build so canonical metadata, sitemap and robots sitemap URLs use the correct origin. `ALLOW_GPTBOT` and `ALLOW_GOOGLE_EXTENDED` independently control model-training crawlers and default to `false`; search and retrieval bots have separate access rules in `app/robots.ts`.
 
-### Configuration Notes
-- **Missing variables do not crash the site**: `lib/siteConfig.ts` validates environment values and provides safe UI fallbacks to `/contact` or `/become-a-tester`.
-- **Blueprint PDF**: Place your actual PDF file at `public/resources/closed-testing-questions-blueprint.pdf` or set `NEXT_PUBLIC_CLOSED_TESTING_BLUEPRINT_URL` to a hosted PDF URL.
-- **Crawler Policies (`app/robots.ts`)**: Search and retrieval crawlers (`Googlebot`, `Bingbot`, `OAI-SearchBot`, `ChatGPT-User`, `PerplexityBot`, `Claude-SearchBot`, `ClaudeBot`) are allowed by default. Model-training crawlers (`GPTBot`, `Google-Extended`) are controlled independently via `AI_TRAINING_CRAWL_POLICY` (`disallow` by default, or `allow`).
+The app uses static export and does not require Node.js at runtime on the hosting account. Resource articles live as Markdown in `.v0-cms/resources/`; locally, run `npm exec -- v0-cms start` to edit them in the CMS dashboard. Commit the changed Markdown, rebuild, and re-upload `out/` after changing content or public environment values. The CMS dashboard is an authoring tool, not part of the public cPanel deployment. The closed-testing questions PDF is not included; configure its eventual public URL only after supplying the real PDF.
 
-## Public Routes
+## Public routes
 
-- `/` — Conversion-focused homepage
-- `/google-play-closed-testing` — Google Play 14-day closed testing service & free blueprint details
-- `/custom-app-testing` — Custom app testing scope and consultation
-- `/how-it-works` — 6-step developer coordination workflow & illustrative report preview
-- `/become-a-tester` — Tester community onboarding pathway
-- `/resources/google-play-closed-testing-guide` — Educational closed-testing guide & resources hub
-- `/about` — Company mission, three pillars, and independence statement
-- `/contact` — Separated Developer & Tester contact channels
-- `/sitemap.xml` — Dynamic XML sitemap
-- `/robots.txt` — Search & AI crawler directives
-- `/llms.txt` & `/llms-full.txt` — Machine-readable Markdown overview for AI search systems
-
-## Local Development & Production Build
-
-```bash
-npm install
-npm run dev          # Starts development server on http://localhost:3000
-npm run lint         # Runs TypeScript type-checking (tsc --noEmit)
-npm run build        # Builds production Next.js bundle
-npm run build:cpanel # Exports static bundle into ./out for cPanel public_html/
-npm run start        # Serves production build on port 3000
-```
-
-## Deployment
-
-- **cPanel Shared Hosting (Static Export or Node.js App)**: See [`DEPLOYMENT-CPANEL.md`](./DEPLOYMENT-CPANEL.md) and [`PRE-PROD-CHECKLIST.md`](./PRE-PROD-CHECKLIST.md).
-- **Vercel / Node.js Hosting**: Import the repository, configure the environment variables from `.env.example`, and deploy.
+- `/`
+- `/google-play-closed-testing/`
+- `/custom-app-testing/`
+- `/become-a-tester/`
+- `/how-it-works/`
+- `/about/`
+- `/contact/`
+- `/resources/` — article library, with content in `.v0-cms/resources/`
+- `/resources/<article-slug>/` — published CMS articles
+- `/llms.txt`
+- `/sitemap.xml` and `/robots.txt` (generated during the build)

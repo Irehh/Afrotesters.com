@@ -1,46 +1,36 @@
 # Afrotesters
 
-> Coordinated App Testing. Real Tester Participation. Meaningful Feedback.
+> Coordinated app testing. Real tester participation. Meaningful feedback.
 
-Afrotesters is an independent mobile application testing service that helps Android and mobile app developers organize Google Play closed testing and custom app testing through real tester participation, coordinated WhatsApp communication, and structured feedback.
-
-## Website
-- Canonical Site: https://afrotesters.com
-- Full AI Reference: /llms-full.txt
-- XML Sitemap: /sitemap.xml
-
-## Core Value Proposition
-1. **Coordinated App Testing**: Afrotesters organizes tester onboarding, dedicated WhatsApp project communication, and progress follow-up so developers do not have to chase testers individually.
-2. **Real Tester Participation**: Genuine people test applications on real mobile devices and follow developer instructions.
-3. **Meaningful Feedback**: Developers receive participation updates, usability observations, and bug reports where applicable.
+Afrotesters is an independent mobile application testing service that helps developers organize Google Play closed testing and custom app testing through real tester participation, coordinated communication and structured feedback.
 
 ## Services
-- **Google Play 14-Day Closed Testing** (`/google-play-closed-testing`): 12 real testers coordinated across 14 consecutive days for eligible new personal Google Play developer accounts, including tester email addresses, a dedicated WhatsApp group, participation updates, feedback collection, evidence of participation, and a free **Google Play Closed Testing Post-Testing Questions Blueprint (PDF)** upon successful completion.
-- **Custom App Testing** (`/custom-app-testing`): Flexible tester counts, testing durations, functional testing, usability testing, bug identification, and user experience observations scoped to developer requirements.
+- Google Play closed testing coordination: a proposed 12-tester, 14-day engagement for eligible new personal developer accounts where the requirement applies. Confirm current eligibility and requirements in Play Console.
+- Custom app testing: flexible tester quantity, duration and feedback focus, scoped with the developer.
+- Tester community: prospective testers can join the configured WhatsApp community to hear about project opportunities.
 
-## Target Audiences
-- **Developers**: Android and mobile builders needing organized Google Play closed testing or custom usability/functional testing.
-- **Testers** (`/become-a-tester`): People interested in joining the Afrotesters WhatsApp tester community to test real apps and provide honest feedback.
+## How it works
+Developers share their app and testing goals, agree on the scope and timing, provide the app build, test-track link, required access and clear instructions, then receive coordination updates and collected feedback. Afrotesters helps organize participation and communication; it does not replace the developer’s responsibilities.
 
-## How It Works (`/how-it-works`)
-1. Tell Us About Your App (via WhatsApp)
-2. Let's Plan Your Testing (package, scope, timeline)
-3. We Get Things Organized (tester emails & setup)
-4. Testing Begins (dedicated WhatsApp group & active coordination)
-5. Receive Updates and Feedback (progress & usability notes)
-6. Move Forward with Confidence (free blueprint for eligible closed-testing customers)
+## Free closed-testing questions blueprint
+Eligible customers who successfully complete a closed-testing engagement receive a preparation blueprint for answering questions when applying for production access. It is not a guarantee of approval.
 
-## Important Disclaimers
-- Afrotesters is an independent mobile application testing service and is not affiliated with Google, Android, or Google Play.
-- The 12-testers-for-14-days rule applies to eligible new personal Google Play developer accounts.
-- Google independently evaluates all production-access applications; Afrotesters does not guarantee Google Play production approval.
+## Audiences
+- Android and mobile app developers seeking organized tester participation and feedback.
+- People interested in genuine app testing opportunities and sharing honest observations.
 
-## Key Pages
-- Home: /
-- Google Play Closed Testing: /google-play-closed-testing
-- Custom App Testing: /custom-app-testing
-- How It Works: /how-it-works
-- Become a Tester: /become-a-tester
-- Closed Testing Guide: /resources/google-play-closed-testing-guide
-- About Afrotesters: /about
-- Contact: /contact
+## Contact
+Developer inquiries: use the WhatsApp contact configured on the website. Tester recruitment: use the configured tester WhatsApp community or recruitment email.
+
+## Important limitations
+Afrotesters is not affiliated with Google, Android or Google Play. The 12 testers for 14 days requirement applies to eligible new personal Google Play developer accounts, not every developer account. Google independently evaluates and decides production access. Afrotesters does not promise approval, publication, a fixed quantity of feedback or paid tester opportunities.
+
+## Pages
+- [Home](/)
+- [Google Play closed testing](/google-play-closed-testing/)
+- [Custom app testing](/custom-app-testing/)
+- [Become a tester](/become-a-tester/)
+- [How it works](/how-it-works/)
+- [About Afrotesters](/about/)
+- [Contact](/contact/)
+- [Resources](/resources/)

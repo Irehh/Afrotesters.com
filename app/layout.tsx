@@ -1,70 +1,42 @@
-import type { Metadata } from 'next';
-import type { ReactNode } from 'react';
-import { SiteFooter } from '@/components/layout/SiteFooter';
-import { SiteHeader } from '@/components/layout/SiteHeader';
-import { JsonLd } from '@/components/ui/JsonLd';
-import { buildOrganizationJsonLd, buildWebSiteJsonLd } from '@/lib/seo';
-import { siteConfig } from '@/lib/siteConfig';
-import './globals.css';
+import type { Metadata, Viewport } from "next"
+import { DM_Sans, Nunito_Sans } from "next/font/google"
+import { SiteFooter } from "@/components/site-footer"
+import { SiteHeader } from "@/components/site-header"
+import { siteConfig } from "@/lib/site-config"
+import "./globals.css"
+
+const nunito = Nunito_Sans({ subsets: ["latin"], variable: "--font-heading", display: "swap" })
+const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" })
+
+const socialImage = siteConfig.siteUrl ? `${siteConfig.siteUrl}/og-cover.png` : undefined
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.siteUrl),
-  title: {
-    default: 'Afrotesters – Coordinated Mobile App Testing & Real Testers',
-    template: '%s | Afrotesters',
-  },
+  metadataBase: siteConfig.siteUrl ? new URL(siteConfig.siteUrl) : undefined,
+  title: { default: "Afrotesters | Coordinated App Testing", template: "%s | Afrotesters" },
   description: siteConfig.description,
-  icons: {
-    icon: '/icon.svg',
-    shortcut: '/icon.svg',
-  },
+  applicationName: siteConfig.name,
+  creator: siteConfig.name,
+  publisher: siteConfig.name,
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
   openGraph: {
-    type: 'website',
-    siteName: siteConfig.brandName,
-    locale: 'en_US',
-    title: 'Afrotesters – Coordinated Mobile App Testing & Real Testers',
+    type: "website",
+    siteName: siteConfig.name,
+    title: "Afrotesters | Coordinated App Testing",
     description: siteConfig.description,
-    images: [
-      {
-        url: '/images/african-developer-testing-app.jpg',
-        width: 1200,
-        height: 900,
-        alt: 'African mobile developer testing an Android application build',
-      },
-    ],
+    url: siteConfig.siteUrl || undefined,
+    images: socialImage ? [{ url: socialImage, width: 1200, height: 630, alt: "Afrotesters app testing illustration" }] : undefined,
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'Afrotesters – Coordinated Mobile App Testing & Real Testers',
+    card: socialImage ? "summary_large_image" : "summary",
+    title: "Afrotesters | Coordinated App Testing",
     description: siteConfig.description,
-    images: ['/images/african-developer-testing-app.jpg'],
+    images: socialImage ? [socialImage] : undefined,
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
+  icons: { icon: "/icon.svg" },
+}
 
-export default function RootLayout({ children }: { children: ReactNode }) {
-  return (
-    <html lang="en">
-      <body className="min-h-screen flex flex-col bg-white text-[#14213D]">
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[#0E8A4E] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
-        >
-          Skip to main content
-        </a>
+export const viewport: Viewport = { themeColor: "#fffdf7", colorScheme: "light" }
 
-        <JsonLd data={buildOrganizationJsonLd()} />
-        <JsonLd data={buildWebSiteJsonLd()} />
-
-        <SiteHeader />
-        <main id="main-content" className="flex-1">
-          {children}
-        </main>
-        <SiteFooter />
-      </body>
-    </html>
-  );
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return <html lang="en" className="bg-background" data-scroll-behavior="smooth"><body className={`${nunito.variable} ${dmSans.variable} font-sans antialiased`}><a className="skip-link" href="#main-content">Skip to content</a><SiteHeader />{children}<SiteFooter /></body></html>
 }

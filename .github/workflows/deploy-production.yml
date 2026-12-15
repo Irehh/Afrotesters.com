@@ -1,0 +1,86 @@
+name: Deploy Afrotesters to Namecheap
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build static site
+        env:
+          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+          NEXT_PUBLIC_WHATSAPP_BUSINESS_NUMBER: ${{ vars.NEXT_PUBLIC_WHATSAPP_BUSINESS_NUMBER }}
+          NEXT_PUBLIC_WHATSAPP_TESTERS_GROUP_URL: ${{ vars.NEXT_PUBLIC_WHATSAPP_TESTERS_GROUP_URL }}
+          NEXT_PUBLIC_BUSINESS_EMAIL: ${{ vars.NEXT_PUBLIC_BUSINESS_EMAIL }}
+          NEXT_PUBLIC_TESTER_RECRUITMENT_EMAIL: ${{ vars.NEXT_PUBLIC_TESTER_RECRUITMENT_EMAIL }}
+          NEXT_PUBLIC_CLOSED_TESTING_BLUEPRINT_URL: ${{ vars.NEXT_PUBLIC_CLOSED_TESTING_BLUEPRINT_URL }}
+          ALLOW_GPTBOT: ${{ vars.ALLOW_GPTBOT || 'false' }}
+          ALLOW_GOOGLE_EXTENDED: ${{ vars.ALLOW_GOOGLE_EXTENDED || 'false' }}
+        run: |
+          test -n "$NEXT_PUBLIC_SITE_URL" || {
+            echo "Set the NEXT_PUBLIC_SITE_URL repository variable to the production HTTPS URL."
+            exit 1
+          }
+          npm run build
+
+      - name: Verify static export
+        run: |
+          test -f out/index.html
+          test -f out/.htaccess
+
+      - name: Start SSH agent
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
+
+      - name: Configure verified SSH host key
+        env:
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          test -n "$SSH_KNOWN_HOSTS" || {
+            echo "Set the SSH_KNOWN_HOSTS secret to the verified Namecheap server host key."
+            exit 1
+          }
+          install -m 700 -d "$HOME/.ssh"
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+          chmod 600 "$HOME/.ssh/known_hosts"
+
+      - name: Deploy to cPanel document root
+        env:
+          SSH_HOST: ${{ vars.SSH_HOST }}
+          SSH_USERNAME: ${{ vars.SSH_USERNAME }}
+          SSH_PORT: ${{ vars.SSH_PORT || '22' }}
+          SSH_TARGET_DIR: ${{ vars.SSH_TARGET_DIR }}
+        run: |
+          set -euo pipefail
+          test -n "$SSH_HOST"
+          test -n "$SSH_USERNAME"
+          test -n "$SSH_TARGET_DIR"
+          [[ "$SSH_PORT" =~ ^[0-9]+$ ]]
+          [[ "$SSH_TARGET_DIR" == /* ]]
+          rsync -az --delete \
+            -e "ssh -p $SSH_PORT -o StrictHostKeyChecking=yes" \
+            out/ "$SSH_USERNAME@$SSH_HOST:${SSH_TARGET_DIR%/}/"
