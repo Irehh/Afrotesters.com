@@ -8,7 +8,7 @@ tags:
   - Feedback
 ---
 
-A good test starts before anyone installs the app. A little preparation helps testers focus on the experience and gives your team observations you can use.
+A good test starts before anyone installs the app. A little preparation helps testers focus on the experience and gives your team observations you can use on.
 
 ## Decide what you want to learn
 
