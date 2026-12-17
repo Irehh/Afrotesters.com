@@ -17,7 +17,11 @@ export const metadata: Metadata = {
   applicationName: siteConfig.name,
   creator: siteConfig.name,
   publisher: siteConfig.name,
-  verification: { google: "ES5HmPKP0twOjoFlHpnohAtba7w3GWg468DunAGcytk" },
+  verification: {
+    google: "ES5HmPKP0twOjoFlHpnohAtba7w3GWg468DunAGcytk",
+    yandex: "91a72d055aa4aa21",
+    other: { "msvalidate.01": "3241963F112A12E6E5F3C1CC771CDED6" },
+  },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
   openGraph: {
     type: "website",
